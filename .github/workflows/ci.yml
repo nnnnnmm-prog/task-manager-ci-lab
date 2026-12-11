@@ -20,9 +20,9 @@ jobs:
         python-version: '3.11'
 
     - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install pytest==8.3.3 mypy==1.11.2
+      run: |
+        python -m pip install --upgrade pip
+        pip install pytest==8.3.3 mypy==1.11.2
 
     - name: Run Static Type Checker (mypy)
       run: |
