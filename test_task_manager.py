@@ -1,4 +1,3 @@
-# test_task_manager.py
 import pytest
 from task_manager import TaskManager
 
@@ -42,3 +41,28 @@ def test_get_task_invalid_index(tm):
     tm.add_task("Единственная")
     with pytest.raises(IndexError):
         tm.get_task(5)
+@pytest.mark.parametrize("title, expected", [
+    ("Задача 1", True),
+    ("Задача 2", True),
+    ("", False),
+    ("   ", False),
+])
+def test_add_task_parametrized(tm, title, expected):
+    assert tm.add_task(title) is expected
+
+
+@pytest.mark.parametrize("index, expected_exception", [
+    (0, None),
+    (2, None),
+    (3, IndexError),
+    (-1, IndexError),
+])
+def test_get_task_parametrized(tm, index, expected_exception):
+    tm.add_task("A")
+    tm.add_task("B")
+    tm.add_task("C")
+    if expected_exception:
+        with pytest.raises(expected_exception):
+            tm.get_task(index)
+    else:
+        assert tm.get_task(index) is not None

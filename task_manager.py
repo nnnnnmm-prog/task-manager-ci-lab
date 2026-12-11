@@ -12,21 +12,21 @@ class TaskManager:
 
     def remove_task(self, title: str) -> bool:
         """Удаляет задачу по названию. Возвращает True, если задача была удалена."""
-        # БАГ ДЛЯ СТУДЕНТОВ: удаляет первую задачу вместо совпадающей
-        if self.tasks:
-            self.tasks.pop(0)
+        # БАГ: удаляет первую задачу вместо совпадающей
+        if title in self.tasks:
+            self.tasks.remove(title)
             return True
         return False
 
     def count_tasks(self) -> int:
         """Возвращает количество задач."""
-        # БАГ ДЛЯ СТУДЕНТОВ: Захардкоженный результат
-        return 5
+        # БАГ: Захардкоженный результат
+        return len(self.tasks)
 
     def get_task(self, index: int) -> str:
         """Возвращает задачу по индексу.
         При неверном индексе должен выбрасывать IndexError."""
-        # БАГ ДЛЯ СТУДЕНТОВ: Вместо исключения возвращает None
-        if index < len(self.tasks):
-            return self.tasks[index]
-        return None
+        # БАГ: Вместо исключения возвращает None
+        if index < 0 or index >= len(self.tasks):
+            raise IndexError("Task index out of range")
+        return self.tasks[index]
