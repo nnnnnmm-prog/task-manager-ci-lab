@@ -1,0 +1,44 @@
+# test_task_manager.py
+import pytest
+from task_manager import TaskManager
+
+
+@pytest.fixture
+def tm():
+    return TaskManager()
+
+
+def test_add_task(tm):
+    assert tm.add_task("Купить хлеб") is True
+    assert tm.add_task("Позвонить маме") is True
+
+
+def test_add_empty_task(tm):
+    assert tm.add_task("") is False
+    assert tm.add_task("   ") is False
+
+
+def test_remove_task(tm):
+    tm.add_task("Задача A")
+    tm.add_task("Задача B")
+    assert tm.remove_task("Задача A") is True
+    assert "Задача A" not in tm.tasks
+    assert "Задача B" in tm.tasks
+
+
+def test_count_tasks(tm):
+    tm.add_task("Одна")
+    tm.add_task("Две")
+    assert tm.count_tasks() == 2
+
+
+def test_get_task(tm):
+    tm.add_task("Первая")
+    assert tm.get_task(0) == "Первая"
+
+
+def test_get_task_invalid_index(tm):
+    # Тест ожидает ошибку IndexError при неверном индексе
+    tm.add_task("Единственная")
+    with pytest.raises(IndexError):
+        tm.get_task(5)
