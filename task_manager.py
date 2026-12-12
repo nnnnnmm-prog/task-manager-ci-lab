@@ -16,7 +16,7 @@ class TaskManager:
         if title in self.tasks:
             self.tasks.remove(title)
             return True
-        return False
+     
 
     def count_tasks(self) -> int:
         """Возвращает количество задач."""
